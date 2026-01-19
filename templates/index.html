@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ profile.name }} | Portfólio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-left">
+        <p class="kicker">PORTFÓLIO</p>
+        <h1>{{ profile.name }}</h1>
+        <p class="role">{{ profile.role }}</p>
+        <p class="bio">{{ profile.bio }}</p>
+
+        <div class="chips">
+          <span class="chip">{{ profile.location }}</span>
+          <span class="chip">Python</span>
+          <span class="chip">Flask</span>
+          <span class="chip">FastAPI</span>
+          <span class="chip">YOLOv8</span>
+        </div>
+
+        <div class="cta">
+          <a class="btn primary" href="{{ profile.github }}" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="/static/Curriculo_Gabriel.pdf" download>Baixar Currículo</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="card highlight">
+          <h3>Disponível para</h3>
+          <ul>
+            <li>Desenvolvedor Back-End Júnior</li>
+            <li>Analista de Suporte / Sistemas</li>
+          </ul>
+          <div class="mini">
+            <span>Foco:</span> <b>Back-End + IA aplicada</b>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="section-head">
+          <h2>Projetos</h2>
+          <p>Alguns destaques do meu GitHub</p>
+        </div>
+
+        <div class="grid">
+          {% for p in projects %}
+          <article class="card project">
+            <div class="top">
+              <h3>{{ p.title }}</h3>
+              <span class="tag">{{ p.tag }}</span>
+            </div>
+            <p class="desc">{{ p.desc }}</p>
+
+            <div class="links">
+              {% for label, url in p.links.items() %}
+              <a href="{{ url }}" target="_blank" rel="noopener">{{ label }} →</a>
+              {% endfor %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Contato</h2>
+          <p>Vamos conversar?</p>
+        </div>
+
+        <div class="card contact">
+          <p>Me chama no LinkedIn ou veja meus repositórios no GitHub:</p>
+          <div class="cta">
+            <a class="btn primary" href="{{ profile.linkedin }}" target="_blank" rel="noopener">Abrir LinkedIn</a>
+            <a class="btn" href="{{ profile.github }}" target="_blank" rel="noopener">Abrir GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© {{ profile.name }} • Portfólio</span>
+    </footer>
+  </div>
+</body>
+</html>
